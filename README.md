@@ -69,7 +69,7 @@ Colour and type tokens live at the top of `style.css`, light and dark via
 
 ## Verification status
 
-Checked: native Rust tests; parity 701/701 in the Claude desktop app's
+Checked: native Rust tests; parity 701/701 in a
 Chromium-based browser; typing, backspace, examples and bidirectional conversion
 by hand there; copy buttons by a real click; light and dark, desktop and 375px mobile renders inspected in the same browser; no network requests beyond the local files.
 **Not checked:** Safari, Firefox, Windows, Linux, phone keyboards, screen readers,
