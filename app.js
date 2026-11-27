@@ -2,6 +2,7 @@ import init, { Session, version, convert_json_with } from "./pkg/ttime_wasm.js?v
 import { initPalette } from "./palette.js?v=04fcb43574";
 import { initChart } from "./chart.js?v=efe2bab8db";
 import { initStacker } from "./stacker.js?v=ce1bcddd9b";
+import { initDictionary } from "./dictionary.js?v=d45d211d47";
 
 const $ = (id) => document.getElementById(id);
 const editor = $("editor");
@@ -410,6 +411,7 @@ initStacker({
   getPrecomposed: () => session.precomposed(),
   focusEditor: () => editor.focus(),
 });
+initDictionary({ editor, $ });
 showModes();
 render();
 editor.focus();

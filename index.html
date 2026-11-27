@@ -7,7 +7,7 @@
 <title>T-Time Writing Room</title>
 <link rel="icon" href="assets/logo-square.svg?v=d8e3add972" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/NotoSerifTibetan.woff2?v=609628d82b" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=8715d8c32c">
+<link rel="stylesheet" href="style.css?v=316581b1a1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,6 +59,7 @@
       <button type="button" role="tab" id="tab-chart" class="tab" aria-selected="false" aria-controls="panel-chart" tabindex="-1">Chart</button>
       <button type="button" role="tab" id="tab-stacker" class="tab" aria-selected="false" aria-controls="panel-stacker" tabindex="-1">Stacker</button>
       <button type="button" role="tab" id="tab-symbols" class="tab" aria-selected="false" aria-controls="panel-symbols" tabindex="-1">Symbols</button>
+      <button type="button" role="tab" id="tab-dictionary" class="tab" aria-selected="false" aria-controls="panel-dictionary" tabindex="-1">Dictionary</button>
       <button type="button" role="tab" id="tab-inspector" class="tab" aria-selected="false" aria-controls="panel-inspector" tabindex="-1">Inspector</button>
       <button type="button" role="tab" id="tab-diplomatic" class="tab" aria-selected="false" aria-controls="panel-diplomatic" tabindex="-1">Diplomatic<span class=dot aria-hidden=true></span><span class=visually-hidden id=on-diplomatic></span></button>
       <button type="button" role="tab" id="tab-form" class="tab" aria-selected="false" aria-controls="panel-form" tabindex="-1">Output form<span class=dot aria-hidden=true></span><span class=visually-hidden id=on-form></span></button>
@@ -155,7 +156,18 @@
     <p id="pal-count" class="hint" role="status" aria-live="polite"></p>
     <ul id="pal-list" class="sym-grid"></ul>
       </div>
-    <div role="tabpanel" id="panel-inspector" class="tabpanel" aria-labelledby="tab-inspector" hidden>
+    <div role="tabpanel" id="panel-dictionary" class="tabpanel" aria-labelledby="tab-dictionary" hidden>
+      <p class="hint"><strong>Experiment.</strong> Looks a term up in <a href="https://dictionary.christian-steinert.de/" target="_blank" rel="noopener">Christian Steinert&rsquo;s Tibetan-English dictionary</a>, shown here from its own website. Nothing is copied from it, and nothing is sent until you press Look up: then the term is sent to that site. Select Tibetan in the editor, or use the syllable before the cursor, then press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> from the editor or Look up here.</p>
+      <div class="actions-row">
+        <label class="visually-hidden" for="dict-term">Term to look up</label>
+        <input type="text" id="dict-term" class="tib" lang="bo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tibetan term">
+        <button type="button" id="dict-fill">Use editor text</button>
+        <button type="button" id="dict-go" class="primary">Look up</button>
+        <a id="dict-open" class="button" href="https://dictionary.christian-steinert.de/" target="_blank" rel="noopener" hidden>Open in a new tab</a>
+      </div>
+      <div id="dict-frame-host"></div>
+    </div>
+    <div role="tabpanel" id="panel-inspector"class="tabpanel" aria-labelledby="tab-inspector" hidden>
       <dl class="facts">
         <dt>Raw EWTS, highlighted run</dt><dd><code id="i-raw"></code></dd>
         <dt>Highlighted Unicode</dt><dd><span id="i-prov" lang="bo"></span></dd>
@@ -194,7 +206,7 @@
 
 </main>
 <footer class="site-footer"><div class="wrap">
-  <p><strong>Experimental prototype.</strong> Conversion runs in your browser and your text is not sent to any server. The host that serves this page may keep ordinary access logs, and the page is public to anyone with the link.</p>
+  <p><strong>Experimental prototype.</strong> Conversion runs in your browser and your text is not sent to any server, except a term you choose to look up in the Dictionary tab, which goes to that dictionary&rsquo;s website. The host that serves this page may keep ordinary access logs, and the page is public to anyone with the link.</p>
   <details>
     <summary>Build information</summary>
     <p class="hint">Include this in bug reports.</p>
@@ -203,6 +215,6 @@
   <p><a href="evaluate.html">Evaluation kit</a> for testing sessions with a specialist.</p>
   <p>Code under MIT or Apache-2.0. Typeset in Newsreader and Noto Serif Tibetan (SIL Open Font License).</p>
 </div></footer>
-<script type="module" src="app.js?v=fba801f4a0"></script>
+<script type="module" src="app.js?v=8d1f8347f0"></script>
 </body>
 </html>
